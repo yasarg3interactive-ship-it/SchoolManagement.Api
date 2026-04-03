@@ -25,11 +25,9 @@ public class ClassService : IClassService
                 Id = c.Id,
                 ClassName = c.ClassName,
                 ClassCode = c.ClassCode,
-                TeacherUserId = c.TeacherUserId,
                 TeacherFirstName = c.TeacherUser.FirstName,
                 TeacherLastName = c.TeacherUser.LastName,
                 TeacherEmail = c.TeacherUser.Email,
-                SchoolId = c.SchoolId,
                 SchoolName = c.School.SchoolName
             }).ToListAsync();
     }
@@ -48,16 +46,14 @@ public class ClassService : IClassService
             Id = c.Id,
             ClassName = c.ClassName,
             ClassCode = c.ClassCode,
-            TeacherUserId = c.TeacherUserId,
             TeacherFirstName = c.TeacherUser.FirstName,
             TeacherLastName = c.TeacherUser.LastName,
             TeacherEmail = c.TeacherUser.Email,
-            SchoolId = c.SchoolId,
             SchoolName = c.School.SchoolName
         };
     }
 
-    public async Task<ClassDto> CreateAsync(ClassDto dto)
+    public async Task<ClassDto> CreateAsync(CreateClassDto dto)
     {
         var cls = new Class
         {
@@ -70,11 +66,10 @@ public class ClassService : IClassService
         _context.Classes.Add(cls);
         await _context.SaveChangesAsync();
 
-        dto.Id = cls.Id;
-        return dto;
+        return await GetByIdAsync(cls.Id);
     }
 
-    public async Task<ClassDto> UpdateAsync(int id, ClassDto dto)
+    public async Task<ClassDto> UpdateAsync(int id, CreateClassDto dto)
     {
         var cls = await _context.Classes.FindAsync(id);
         if (cls == null) return null;
@@ -86,7 +81,7 @@ public class ClassService : IClassService
 
         await _context.SaveChangesAsync();
 
-        return dto;
+        return await GetByIdAsync(id);
     }
 
     public async Task<bool> DeleteAsync(int id)

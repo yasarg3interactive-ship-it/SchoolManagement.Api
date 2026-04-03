@@ -6,8 +6,9 @@ public interface IStudentService
 {
     Task<List<StudentDto>> GetAllAsync();
     Task<StudentDto> GetByIdAsync(int id);
-    Task<StudentDto> CreateAsync(StudentDto dto);
-    Task<StudentDto> UpdateAsync(int id, StudentDto dto);
+    Task<StudentDto> GetByEmailAsync(string email);
+    Task<StudentDto> CreateAsync(CreateStudentDto dto);
+    Task<StudentDto> UpdateAsync(int id, CreateStudentDto dto);
     Task<bool> DeleteAsync(int id);
     Task<bool> AddPoints(int studentId, int points);
     Task<bool> SwapStudent(int studentId, int newClassId);

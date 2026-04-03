@@ -75,6 +75,30 @@ namespace SchoolManagement.Infrastructure.Migrations
                             ClassName = "Class 9A",
                             SchoolId = 2,
                             TeacherUserId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ClassCode = "8A-2026",
+                            ClassName = "Class 8A",
+                            SchoolId = 3,
+                            TeacherUserId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ClassCode = "8B-2026",
+                            ClassName = "Class 8B",
+                            SchoolId = 1,
+                            TeacherUserId = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ClassCode = "9B-2026",
+                            ClassName = "Class 9B",
+                            SchoolId = 1,
+                            TeacherUserId = 2
                         });
                 });
 
@@ -127,6 +151,15 @@ namespace SchoolManagement.Infrastructure.Migrations
                             City = "EKM",
                             Postcode = "682001",
                             SchoolName = "St. Marys High School",
+                            State = "Kerala"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "Kozhikode",
+                            City = "KZD",
+                            Postcode = "673001",
+                            SchoolName = "Govt. HSS",
                             State = "Kerala"
                         });
                 });
@@ -190,6 +223,16 @@ namespace SchoolManagement.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 9,
+                            ClassId = 1,
+                            DateOfBirth = new DateTime(2010, 3, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Gender = "Male",
+                            IsActive = true,
+                            Points = 8,
+                            UserId = 10
+                        },
+                        new
+                        {
                             Id = 3,
                             ClassId = 2,
                             DateOfBirth = new DateTime(2010, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -200,6 +243,16 @@ namespace SchoolManagement.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 5,
+                            ClassId = 2,
+                            DateOfBirth = new DateTime(2010, 6, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Gender = "Female",
+                            IsActive = true,
+                            Points = 12,
+                            UserId = 11
+                        },
+                        new
+                        {
                             Id = 4,
                             ClassId = 3,
                             DateOfBirth = new DateTime(2011, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -207,6 +260,36 @@ namespace SchoolManagement.Infrastructure.Migrations
                             IsActive = true,
                             Points = 20,
                             UserId = 7
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ClassId = 3,
+                            DateOfBirth = new DateTime(2011, 7, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Gender = "Male",
+                            IsActive = true,
+                            Points = 18,
+                            UserId = 12
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ClassId = 7,
+                            DateOfBirth = new DateTime(2012, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Gender = "Female",
+                            IsActive = true,
+                            Points = 25,
+                            UserId = 13
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ClassId = 8,
+                            DateOfBirth = new DateTime(2012, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Gender = "Male",
+                            IsActive = true,
+                            Points = 0,
+                            UserId = 14
                         });
                 });
 
@@ -278,6 +361,16 @@ namespace SchoolManagement.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 9,
+                            Email = "anita@test.com",
+                            FirstName = "Anita",
+                            IsActive = true,
+                            LastName = "Menon",
+                            PasswordHash = "/3vZexp3id3Sd1Ei/WgX8xc2ctqfgCzuxX8oQyW/WJ8=",
+                            Role = "Teacher"
+                        },
+                        new
+                        {
                             Id = 4,
                             Email = "rahul@test.com",
                             FirstName = "Rahul",
@@ -313,6 +406,56 @@ namespace SchoolManagement.Infrastructure.Migrations
                             FirstName = "Meera",
                             IsActive = true,
                             LastName = "S",
+                            PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
+                            Role = "Student"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Email = "vijay@test.com",
+                            FirstName = "Vijay",
+                            IsActive = true,
+                            LastName = "P",
+                            PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
+                            Role = "Student"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Email = "priya@test.com",
+                            FirstName = "Priya",
+                            IsActive = true,
+                            LastName = "R",
+                            PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
+                            Role = "Student"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Email = "kiran@test.com",
+                            FirstName = "Kiran",
+                            IsActive = true,
+                            LastName = "S",
+                            PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
+                            Role = "Student"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Email = "divya@test.com",
+                            FirstName = "Divya",
+                            IsActive = true,
+                            LastName = "M",
+                            PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
+                            Role = "Student"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Email = "aditya@test.com",
+                            FirstName = "Aditya",
+                            IsActive = true,
+                            LastName = "K",
                             PasswordHash = "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ=",
                             Role = "Student"
                         },

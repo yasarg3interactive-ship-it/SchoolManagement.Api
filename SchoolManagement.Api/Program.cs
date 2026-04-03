@@ -95,6 +95,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// IMPORTANT: ExceptionMiddleware should be FIRST to catch all errors
+app.UseMiddleware<SchoolManagement.Api.Middleware.ExceptionMiddleware>();
+
+// API Response Wrapper - wraps all successful responses in common format
+app.UseMiddleware<SchoolManagement.Api.Middleware.ApiResponseMiddleware>();
+
 // IMPORTANT ORDER
 app.UseAuthentication();
 app.UseAuthorization();

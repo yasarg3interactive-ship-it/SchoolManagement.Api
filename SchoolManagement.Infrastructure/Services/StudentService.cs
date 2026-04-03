@@ -27,13 +27,11 @@ public class StudentService : IStudentService
             .Select(s => new StudentDto
             {
                 Id = s.Id,
-                UserId = s.UserId,
                 FirstName = s.User.FirstName,
                 LastName = s.User.LastName,
                 Email = s.User.Email,
                 DateOfBirth = s.DateOfBirth,
                 Gender = s.Gender,
-                ClassId = s.ClassId,
                 ClassName = s.Class.ClassName,
                 Points = s.Points,
                 IsActive = s.IsActive
@@ -52,20 +50,41 @@ public class StudentService : IStudentService
         return new StudentDto
         {
             Id = s.Id,
-            UserId = s.UserId,
             FirstName = s.User.FirstName,
             LastName = s.User.LastName,
             Email = s.User.Email,
             DateOfBirth = s.DateOfBirth,
             Gender = s.Gender,
-            ClassId = s.ClassId,
             ClassName = s.Class.ClassName,
             Points = s.Points,
             IsActive = s.IsActive
         };
     }
 
-    public async Task<StudentDto> CreateAsync(StudentDto dto)
+    public async Task<StudentDto> GetByEmailAsync(string email)
+    {
+        var s = await _context.Students
+            .Include(s => s.User)
+            .Include(s => s.Class)
+            .FirstOrDefaultAsync(x => x.User.Email == email);
+
+        if (s == null) return null;
+
+        return new StudentDto
+        {
+            Id = s.Id,
+            FirstName = s.User.FirstName,
+            LastName = s.User.LastName,
+            Email = s.User.Email,
+            DateOfBirth = s.DateOfBirth,
+            Gender = s.Gender,
+            ClassName = s.Class.ClassName,
+            Points = s.Points,
+            IsActive = s.IsActive
+        };
+    }
+
+    public async Task<StudentDto> CreateAsync(CreateStudentDto dto)
     {
         // Check class exists
         var classExists = await _context.Classes.AnyAsync(c => c.Id == dto.ClassId);
@@ -105,12 +124,10 @@ public class StudentService : IStudentService
         _context.Students.Add(student);
         await _context.SaveChangesAsync();
 
-        dto.Id = student.Id;
-        dto.UserId = user.Id;
-        return dto;
+        return await GetByIdAsync(student.Id);
     }
 
-    public async Task<StudentDto> UpdateAsync(int id, StudentDto dto)
+    public async Task<StudentDto> UpdateAsync(int id, CreateStudentDto dto)
     {
         var student = await _context.Students
             .Include(s => s.User)
@@ -121,7 +138,6 @@ public class StudentService : IStudentService
         student.DateOfBirth = dto.DateOfBirth;
         student.Gender = dto.Gender;
         student.ClassId = dto.ClassId;
-        student.IsActive = dto.IsActive;
 
         // Update User details
         student.User.FirstName = dto.FirstName;
@@ -130,7 +146,7 @@ public class StudentService : IStudentService
 
         await _context.SaveChangesAsync();
 
-        return dto;
+        return await GetByIdAsync(id);
     }
 
     public async Task<bool> DeleteAsync(int id)
